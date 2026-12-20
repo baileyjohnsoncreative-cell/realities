@@ -10,9 +10,9 @@ official [Even Hub SDK](https://hub.evenrealities.com/docs/get-started/overview)
 
 | Folder / file | What it is |
 |---|---|
-| `apps/dashboard/` | **Your daily dashboard.** Tabs so far: [Habit tracker](#habit-tracker) and [Teleprompter](#teleprompter). More tabs come later. |
+| `apps/dashboard/` | **Your daily dashboard.** Tabs so far: [Habit tracker](#habit-tracker), [Teleprompter](#teleprompter) and [Weekly reminders](#weekly-reminders). More tabs come later. |
 | `apps/hello-g2/` | Your first app. Shows a message on the glasses, counts taps, and tells you if the tap came from the glasses or the R1 ring. Double-tap closes it. |
-| `apps/dashboard/src/` | The dashboard's code. `habits.ts` and `prompter.ts` have the rules, `tabs/` draws each glasses tab, `phone/` draws the phone screen, `shell.ts` switches tabs. |
+| `apps/dashboard/src/` | The dashboard's code. `habits.ts`, `prompter.ts` and `reminders.ts` have the rules, `tabs/` draws each glasses tab, `phone/` draws the phone screen, `shell.ts` switches tabs. |
 | `apps/dashboard/app.json` | The app's "ID card" for Even Hub (name, version, permissions). |
 | `.env.example` | A blank template for your private settings. |
 | `scripts/check-secrets.mjs` | The safety checker that blocks keys and personal info. |
@@ -100,6 +100,20 @@ Other people talking near you shouldn't move it. Set your speaking speed on the 
 
 The mic is off while paused or on another tab. Sound is never recorded or uploaded.
 Loading scripts from a Google Drive folder by voice comes in a later step.
+
+## Weekly reminders
+
+Your week starts on your **planning day** (Sunday to start; change it on the phone). That
+day the glasses remind you to plan. On the phone, add each reminder for a day or "any day".
+
+On the glasses the list shows late and today's reminders first, then later days, then
+"any day", with finished ones at the bottom. Swipe to move, tap to tick one off.
+
+When a new week starts, finished reminders are cleared and unfinished ones carry over,
+marked **late**. Give one a new day on the phone to plan it again.
+
+The glasses can't pop up an alert while the app is closed (Even apps can't run in the
+background), so you see reminders when you open the dashboard.
 
 To change the starter habits or the points rules, edit `apps/dashboard/src/habits.ts`.
 Run the checks with `npm test`.

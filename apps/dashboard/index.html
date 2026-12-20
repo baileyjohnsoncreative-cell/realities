@@ -24,10 +24,11 @@
       .hint { margin: 0 0 8px; }
       .row { display: flex; align-items: center; gap: 8px; min-height: 40px; }
       .grow { flex: 1; min-width: 0; }
-      button, input[type=text], input[type=number] {
+      button, select, input[type=text], input[type=number] {
         font: inherit; color: inherit; background: #3a3a3a; border: 1px solid #4a4a4a; border-radius: 8px;
       }
       button { min-width: 40px; height: 36px; padding: 0 10px; }
+      select { height: 36px; padding: 0 8px; max-width: 120px; appearance: none; -webkit-appearance: none; }
       button:disabled { opacity: 0.35; }
       input[type=text] { height: 36px; padding: 0 8px; box-sizing: border-box; }
       input[type=number].small { width: 64px; height: 36px; padding: 0 8px; box-sizing: border-box; }

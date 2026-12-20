@@ -2,6 +2,7 @@
 // The glasses font only has some symbols. These are from Even's "useful characters" list:
 //   ● ○  done / not done      ★  points      ━ ─  progress bar
 
+import { getTextWidth, pxTruncate } from '@evenrealities/pretext'
 import {
   type HabitData,
   getDay,
@@ -38,13 +39,23 @@ export const VISIBLE_ROWS = 7 // how many rows fit in the middle of the glasses 
 // The middle of the screen as text: a window of rows around the cursor,
 // with ▶ marking the row a tap will act on.
 export function bodyText(data: HabitData, today: string, cursor: number): string {
-  const rows = listRows(data, today)
+  return cursorWindow(listRows(data, today), cursor)
+}
+
+// Any list of rows as a scrolling window with a ▶ cursor (used by every tab).
+export function cursorWindow(rows: string[], cursor: number): string {
   const at = clampCursor(cursor, rows.length)
   const top = Math.max(0, Math.min(at - Math.floor(VISIBLE_ROWS / 2), rows.length - VISIBLE_ROWS))
   return rows
     .slice(top, top + VISIBLE_ROWS)
-    .map((row, i) => (top + i === at ? '▶ ' : '    ') + row)
+    .map((row, i) => (top + i === at ? '▶ ' : '    ') + fitRow(row))
     .join('\n')
+}
+
+// Rows must stay on one line, or the cursor window would get out of step.
+const ROW_WIDTH = 566 - Math.max(getTextWidth('▶ '), getTextWidth('    '))
+export function fitRow(row: string): string {
+  return pxTruncate(row, ROW_WIDTH)
 }
 
 export function clampCursor(cursor: number, rowCount: number): number {
