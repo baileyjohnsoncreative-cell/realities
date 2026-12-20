@@ -4,7 +4,7 @@
 //   ┌ header: "Stack 2/4  Streak 3  ★120  Lv2" ┐
 //   │ ▶ Water ●●●○○○○○ 3/8                      │
 //   │     ● Brain training                      │
-//   │     ○ Move 20 min                         │
+//   │     ○ Workout                             │
 //   └ help line                                 ┘
 //
 // Controls (glasses arm or R1 ring):

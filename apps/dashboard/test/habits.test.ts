@@ -115,8 +115,8 @@ test('glasses rows and header', () => {
   assert.deepEqual(listRows(d, '2026-12-20'), [
     'Water ●●●○○○○○ 3/8',
     '● Brain training',
-    '○ Move 20 min',
-    '○ Read 10 pages',
+    '○ Workout',
+    '○ Neuroscience course 30 min',
   ])
   assert.match(headerText(d, '2026-12-20'), /^Stack 1\/4 {2}Streak 0 {2}★25 {2}Lv1$/)
   d = completeDay(defaultData(), '2026-12-20')

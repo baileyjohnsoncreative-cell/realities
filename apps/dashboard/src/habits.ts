@@ -23,14 +23,14 @@ export interface HabitData {
   days: Record<string, DayLog> // key is the date, like "2026-12-20"
 }
 
-// GUESS: starter habits. Change them on the phone screen.
+// Starter habits Bailey picked. Water is always on the list separately. Change them on the phone screen.
 export function defaultData(): HabitData {
   return {
     version: 1,
     habits: [
       { id: 'brain', name: 'Brain training' },
-      { id: 'move', name: 'Move 20 min' },
-      { id: 'read', name: 'Read 10 pages' },
+      { id: 'workout', name: 'Workout' },
+      { id: 'neuro', name: 'Neuroscience course 30 min' },
     ],
     waterGoal: 8,
     days: {},
