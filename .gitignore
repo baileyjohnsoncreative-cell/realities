@@ -1,0 +1,38 @@
+# --- Secrets: NEVER commit these ---------------------------------------
+# Real keys live only in .env files on your own computer.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+credentials*.json
+credentials*.yaml
+secrets.*
+service-account*.json
+.npmrc
+
+# --- Personal data: keep test recordings/photos/exports out of git -----
+private/
+recordings/
+*.pcm
+*.wav
+*.m4a
+
+# --- Build output and tools -------------------------------------------
+node_modules/
+dist/
+*.ehpk
+.vite/
+*.log
+coverage/
+
+# --- Computer junk -----------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

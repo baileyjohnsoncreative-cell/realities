@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs automatically before every commit and blocks it if a key,
+# password or personal info is found in the files being committed.
+node scripts/check-secrets.mjs --staged

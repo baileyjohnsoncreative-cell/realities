@@ -1,0 +1,9 @@
+# gitleaks settings: uses gitleaks' built-in list of hundreds of key formats.
+title = "realities gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example and placeholder files"
+paths = ['''\.env\.example$''']
