@@ -1,0 +1,20 @@
+{
+  "name": "realities",
+  "private": true,
+  "description": "Apps for Even Realities G2 smart glasses",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "dev": "npm run dev --workspace hello-g2",
+    "simulate": "npm run simulate --workspace hello-g2",
+    "qr": "npm run qr --workspace hello-g2",
+    "build": "npm run build --workspaces",
+    "pack": "npm run pack --workspace hello-g2",
+    "check:secrets": "node scripts/check-secrets.mjs --all"
+  },
+  "engines": {
+    "node": ">=20.17"
+  }
+}
