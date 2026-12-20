@@ -31,6 +31,14 @@
       button:disabled { opacity: 0.35; }
       input[type=text] { height: 36px; padding: 0 8px; box-sizing: border-box; }
       input[type=number].small { width: 64px; height: 36px; padding: 0 8px; box-sizing: border-box; }
+      nav.tabs { display: flex; gap: 8px; margin: 4px 0 12px; }
+      nav.tabs button { flex: 1; height: 40px; }
+      nav.tabs button.active { background: #4a6b3f; border-color: #7fd66b; }
+      .editor input[type=text] { width: 100%; margin-bottom: 8px; }
+      textarea {
+        width: 100%; min-height: 180px; box-sizing: border-box; padding: 8px; margin-bottom: 8px;
+        font: inherit; color: inherit; background: #3a3a3a; border: 1px solid #4a4a4a; border-radius: 8px;
+      }
       input[type=checkbox] { width: 22px; height: 22px; accent-color: #7fd66b; }
     </style>
   </head>

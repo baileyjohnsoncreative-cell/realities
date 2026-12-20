@@ -64,4 +64,4 @@ export function headerText(data: HabitData, today: string): string {
 }
 
 // GUESS: short help line, shown at the bottom of the glasses screen.
-export const HELP_TEXT = 'Swipe: move  Tap: log  Hold water: -1  2x tap: exit'
+export const HELP_TEXT = 'Tap: log  Hold water: -1  Tap+hold: tabs'

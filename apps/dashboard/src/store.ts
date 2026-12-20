@@ -1,61 +1,61 @@
-// Keeps the habit data in one place, saves it on the phone, and tells the
-// glasses and the phone screen whenever it changes.
+// Keeps one kind of saved data (habits, scripts, ...) in one place, saves it on the
+// phone, and tells the glasses and the phone screen whenever it changes.
 
 import type { EvenAppBridge } from '@evenrealities/even_hub_sdk'
-import { type HabitData, dayKey, parseData, serializeData } from './habits.ts'
 
-const STORAGE_KEY = 'habits-v1'
+type Listener<T> = (data: T) => void
 
-type Listener = (data: HabitData) => void
+export interface StoreOptions<T> {
+  key: string // name it's saved under, like "habits-v1"
+  parse: (text: string) => T // must never throw: fall back to defaults instead
+  serialize: (data: T) => string
+}
 
-export class HabitStore {
-  private data: HabitData
-  private listeners: Listener[] = []
+export class Store<T> {
+  private listeners: Listener<T>[] = []
+  private bridge: EvenAppBridge
+  private options: StoreOptions<T>
+  private data: T
 
-  private constructor(
-    private bridge: EvenAppBridge,
-    data: HabitData,
-  ) {
+  private constructor(bridge: EvenAppBridge, options: StoreOptions<T>, data: T) {
+    this.bridge = bridge
+    this.options = options
     this.data = data
   }
 
   // Uses the Even app's storage, which survives the app being closed
   // (the docs say normal browser storage can get wiped).
-  static async load(bridge: EvenAppBridge): Promise<HabitStore> {
+  static async load<T>(bridge: EvenAppBridge, options: StoreOptions<T>): Promise<Store<T>> {
     let saved = ''
     try {
-      saved = await bridge.getLocalStorage(STORAGE_KEY)
+      saved = await bridge.getLocalStorage(options.key)
     } catch (err) {
-      console.warn('Could not read habits from the Even app', err)
+      console.warn(`Could not read ${options.key} from the Even app`, err)
     }
     // Backup copy in the web page's own storage, in case the Even app's copy is empty.
-    if (!saved) saved = backupRead()
-    console.log(saved ? 'Loaded saved habits' : 'No saved habits yet, using the starter stack')
-    return new HabitStore(bridge, parseData(saved))
+    if (!saved) saved = backupRead(options.key)
+    console.log(saved ? `Loaded ${options.key}` : `No saved ${options.key} yet, using defaults`)
+    return new Store(bridge, options, options.parse(saved))
   }
 
-  get(): HabitData {
+  get(): T {
     return this.data
   }
 
-  today(): string {
-    return dayKey()
-  }
-
-  onChange(listener: Listener): void {
+  onChange(listener: Listener<T>): void {
     this.listeners.push(listener)
   }
 
   // Every change goes through here: update, save straight away, redraw.
-  update(change: (data: HabitData, today: string) => HabitData): void {
-    const next = change(this.data, this.today())
+  update(change: (data: T) => T): void {
+    const next = change(this.data)
     if (next === this.data) return
     this.data = next
-    const text = serializeData(next)
-    this.bridge.setLocalStorage(STORAGE_KEY, text).catch((err) => {
-      console.warn('Could not save habits to the Even app', err)
+    const text = this.options.serialize(next)
+    this.bridge.setLocalStorage(this.options.key, text).catch((err) => {
+      console.warn(`Could not save ${this.options.key} to the Even app`, err)
     })
-    backupWrite(text)
+    backupWrite(this.options.key, text)
     for (const listener of this.listeners) listener(next)
   }
 
@@ -65,17 +65,17 @@ export class HabitStore {
   }
 }
 
-function backupRead(): string {
+function backupRead(key: string): string {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? ''
+    return window.localStorage.getItem(key) ?? ''
   } catch {
     return ''
   }
 }
 
-function backupWrite(text: string): void {
+function backupWrite(key: string, text: string): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, text)
+    window.localStorage.setItem(key, text)
   } catch {
     // Storage can be switched off in some web views. The Even app copy still works.
   }

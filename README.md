@@ -10,9 +10,9 @@ official [Even Hub SDK](https://hub.evenrealities.com/docs/get-started/overview)
 
 | Folder / file | What it is |
 |---|---|
-| `apps/dashboard/` | **Your daily dashboard.** Step 1: the habit tracker (water, brain training, your habit stack, streaks and points). More tabs come later. See [Habit tracker](#habit-tracker). |
+| `apps/dashboard/` | **Your daily dashboard.** Tabs so far: [Habit tracker](#habit-tracker) and [Teleprompter](#teleprompter). More tabs come later. |
 | `apps/hello-g2/` | Your first app. Shows a message on the glasses, counts taps, and tells you if the tap came from the glasses or the R1 ring. Double-tap closes it. |
-| `apps/dashboard/src/` | The dashboard's code. `habits.ts` has the rules, `glasses.ts` draws the glasses screen, `phone.ts` draws the phone screen. |
+| `apps/dashboard/src/` | The dashboard's code. `habits.ts` and `prompter.ts` have the rules, `tabs/` draws each glasses tab, `phone/` draws the phone screen, `shell.ts` switches tabs. |
 | `apps/dashboard/app.json` | The app's "ID card" for Even Hub (name, version, permissions). |
 | `.env.example` | A blank template for your private settings. |
 | `scripts/check-secrets.mjs` | The safety checker that blocks keys and personal info. |
@@ -51,6 +51,12 @@ command-line tool, and switches on the safety check that runs before every commi
 
 `npm run dev` starts the dashboard. To run the old Hello G2 app instead, use `npm run dev:hello`.
 
+## Switching tabs
+
+On the glasses: **tap, then press and hold** to open the glasses menu, swipe to a tab, tap to pick it.
+On the phone: tap a tab at the top. The glasses follow the phone, and the phone follows the glasses.
+Double-tap closes the app from any tab.
+
 ## Habit tracker
 
 **On the glasses** (glasses arm or R1 ring):
@@ -76,6 +82,24 @@ remove) and your daily water goal.
   Every 100 points is a new level.
 
 Your data is saved on your phone only. It is never uploaded anywhere.
+
+## Teleprompter
+
+Add scripts on your phone (Teleprompter tab, **+ New script**, paste, Save). Tap **Play**
+to show one on the glasses, or open it from the list on the glasses.
+
+While a script is open, the glasses mic listens for **when** you're talking (it doesn't
+turn your words into text). The script moves up while you talk and waits when you stop.
+Other people talking near you shouldn't move it. Set your speaking speed on the phone.
+
+| Do this | What happens |
+|---|---|
+| Tap | Pause / start listening again |
+| Swipe down / up | Skip ahead / go back one line |
+| Press and hold | Back to your list of scripts |
+
+The mic is off while paused or on another tab. Sound is never recorded or uploaded.
+Loading scripts from a Google Drive folder by voice comes in a later step.
 
 To change the starter habits or the points rules, edit `apps/dashboard/src/habits.ts`.
 Run the checks with `npm test`.
