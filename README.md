@@ -85,7 +85,11 @@ Your data is saved on your phone only. It is never uploaded anywhere.
 
 ## Teleprompter
 
-Add scripts on your phone (Teleprompter tab, **+ New script**, paste, Save). Tap **Play**
+Add scripts on your phone (Teleprompter tab, **+ New script**, paste, Save), or paste many
+at once with **Import a pack**: start each script with a line like `# Mon Dec 28 · Title`.
+Pasting an updated pack again replaces scripts with the same title. Scripts stay on your
+phone; don't commit them to this repo while it's public. If titles have dates, the glasses
+list starts on today's first script. Tap **Play**
 to show one on the glasses, or open it from the list on the glasses.
 
 While a script is open, the glasses mic listens for **when** you're talking (it doesn't

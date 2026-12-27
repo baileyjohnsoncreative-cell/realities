@@ -21,6 +21,7 @@ import {
   wrapScript,
 } from '../prompter.ts'
 import { BODY_LINES, BODY_WIDTH, type Tab } from '../shell.ts'
+import { fitRow } from '../view.ts'
 import type { Store } from '../store.ts'
 
 const MARK = '▶ '
@@ -36,7 +37,9 @@ export interface PrompterTab extends Tab {
 
 export function prompterTab(bridge: EvenAppBridge, store: Store<ScriptData>, redraw: () => void): PrompterTab {
   let mode: Mode = { kind: 'list' }
-  let cursor = 0 // which script is highlighted in the list
+  // Which script is highlighted in the list. Starts on the first one for today, if
+  // titles have dates like "Mon Dec 28 · ...".
+  let cursor = Math.max(0, store.get().scripts.findIndex((s) => new RegExp(`\\b${todayLabel()}\\b`).test(s.title)))
   let lines: Line[] = []
   let wordPos = 0 // how far through the script, in words (can be a fraction)
   let listening = false
@@ -118,7 +121,7 @@ export function prompterTab(bridge: EvenAppBridge, store: Store<ScriptData>, red
     const top = Math.max(0, Math.min(cursor - Math.floor(BODY_LINES / 2), scripts.length - BODY_LINES))
     const body = scripts
       .slice(top, top + BODY_LINES)
-      .map((s, i) => (top + i === cursor ? MARK : SPACE) + s.title)
+      .map((s, i) => (top + i === cursor ? MARK : SPACE) + fitRow(s.title))
       .join('\n')
     return { header: `Teleprompter  ${scripts.length} script${scripts.length === 1 ? '' : 's'}`, body, help: 'Tap: open  Tap+hold: tabs' }
   }
@@ -185,4 +188,9 @@ export function prompterTab(bridge: EvenAppBridge, store: Store<ScriptData>, red
       }
     },
   }
+}
+
+// Today as it's written in script titles, like "Dec 28".
+function todayLabel(now: Date = new Date()): string {
+  return `${now.toLocaleString('en-US', { month: 'short' })} ${now.getDate()}`
 }

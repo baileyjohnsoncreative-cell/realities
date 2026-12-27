@@ -104,3 +104,10 @@ test('a pasted script pack splits into scripts, and pasting again replaces them'
   assert.equal(d.scripts.length, 4)
   assert.equal(d.scripts.find((s) => s.title === 'Day 1 - Hook')!.text, 'Updated words.')
 })
+
+test('a dated pack keeps full titles', async () => {
+  const { importPack } = await import('../src/prompter.ts')
+  const d = importPack(defaultScripts(), '# Mon Dec 28 · Claude vs. ChatGPT vs. Grok: what each AI is best at\nWords.\n# Mon Dec 28 · My 2027 predictions\nMore words.')
+  assert.equal(d.scripts[1].title, 'Mon Dec 28 · Claude vs. ChatGPT vs. Grok: what each AI is best at')
+  assert.equal(d.scripts.length, 3)
+})

@@ -22,7 +22,7 @@ export interface ScriptData {
 }
 
 export const MAX_SCRIPTS = 60
-export const MAX_TITLE = 30
+export const MAX_TITLE = 100
 export const MAX_SCRIPT_CHARS = 20000
 
 export function defaultScripts(): ScriptData {
