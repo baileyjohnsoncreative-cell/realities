@@ -7,11 +7,13 @@
   ],
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
-    "dev": "npm run dev --workspace hello-g2",
-    "simulate": "npm run simulate --workspace hello-g2",
-    "qr": "npm run qr --workspace hello-g2",
+    "dev": "npm run dev --workspace dashboard",
+    "simulate": "npm run simulate --workspace dashboard",
+    "qr": "npm run qr --workspace dashboard",
+    "test": "npm test --workspace dashboard",
     "build": "npm run build --workspaces",
-    "pack": "npm run pack --workspace hello-g2",
+    "pack": "npm run pack --workspace dashboard",
+    "dev:hello": "npm run dev --workspace hello-g2",
     "check:secrets": "node scripts/check-secrets.mjs --all"
   },
   "engines": {
