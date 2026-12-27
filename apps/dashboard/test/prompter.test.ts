@@ -89,3 +89,18 @@ test('help lines fit on the glasses', () => {
     assert.ok(getTextWidth(help) <= 566, `${help} is ${getTextWidth(help)}px`)
   }
 })
+
+test('a pasted script pack splits into scripts, and pasting again replaces them', async () => {
+  const { importPack, splitPack } = await import('../src/prompter.ts')
+  const pack = '# Day 1 - Hook\nFirst words here.\n\n# Day 1 - Story\nSecond one.\n---\nNo title on this one.\n'
+  assert.deepEqual(splitPack(pack), [
+    { title: 'Day 1 - Hook', text: 'First words here.' },
+    { title: 'Day 1 - Story', text: 'Second one.' },
+    { title: 'Script 3', text: 'No title on this one.' },
+  ])
+  let d = importPack(defaultScripts(), pack)
+  assert.equal(d.scripts.length, 4)
+  d = importPack(d, '# Day 1 - Hook\nUpdated words.')
+  assert.equal(d.scripts.length, 4)
+  assert.equal(d.scripts.find((s) => s.title === 'Day 1 - Hook')!.text, 'Updated words.')
+})

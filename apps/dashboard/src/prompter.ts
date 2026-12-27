@@ -21,7 +21,7 @@ export interface ScriptData {
   wpm: number // speaking speed, words per minute
 }
 
-export const MAX_SCRIPTS = 30
+export const MAX_SCRIPTS = 60
 export const MAX_TITLE = 30
 export const MAX_SCRIPT_CHARS = 20000
 
@@ -77,6 +77,44 @@ export function updateScript(data: ScriptData, id: string, title: string, text: 
       s.id === id ? { ...s, title: cleanTitle(title) || s.title, text: text.slice(0, MAX_SCRIPT_CHARS) } : s,
     ),
   }
+}
+
+// Splits a pasted "script pack" into separate scripts.
+// Each script starts with a title line beginning with "#" (like "# Dec 28 - Morning"),
+// and/or scripts are separated by a line of three dashes "---".
+export function splitPack(text: string): { title: string; text: string }[] {
+  const out: { title: string; text: string }[] = []
+  let title = ''
+  let body: string[] = []
+  const flush = () => {
+    const words = body.join('\n').trim()
+    if (words) out.push({ title: title || `Script ${out.length + 1}`, text: words })
+    title = ''
+    body = []
+  }
+  for (const line of text.replace(/\r/g, '').split('\n')) {
+    if (/^\s*-{3,}\s*$/.test(line)) {
+      flush()
+    } else if (/^\s*#+\s+\S/.test(line)) {
+      flush()
+      title = line.replace(/^\s*#+\s*/, '').trim()
+    } else {
+      body.push(line)
+    }
+  }
+  flush()
+  return out
+}
+
+// Adds every script from a pack. A script whose title already exists is replaced,
+// so pasting an updated pack again doesn't make doubles.
+export function importPack(data: ScriptData, text: string): ScriptData {
+  let next = data
+  for (const item of splitPack(text)) {
+    const existing = next.scripts.find((s) => s.title === cleanTitle(item.title))
+    next = existing ? updateScript(next, existing.id, item.title, item.text) : addScript(next, item.title, item.text)
+  }
+  return next
 }
 
 export function removeScript(data: ScriptData, id: string): ScriptData {
